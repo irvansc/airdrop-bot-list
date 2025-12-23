@@ -1,0 +1,15 @@
+name: Trigger Daily Reminder
+
+on:
+  schedule:
+    # Jalan setiap jam (menit ke-0)
+    - cron: "0 * * * *"
+  workflow_dispatch: # Biar bisa di-klik manual buat ngetes
+
+jobs:
+  ping-vercel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Vercel Cron Endpoint
+        run: |
+          curl -X GET "https://airdrop-bot-list.vercel.app/api/cron?key=${{ secrets.CRON_SECRET }}"
